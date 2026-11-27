@@ -1,0 +1,18 @@
+# Dependencias
+node_modules
+
+# Variables de entorno (solo se sube el ejemplo)
+.env
+.env.*
+!.env.example
+
+# Logs
+logs
+*.log
+pnpm-debug.log*
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
