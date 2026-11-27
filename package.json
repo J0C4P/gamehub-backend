@@ -16,7 +16,8 @@
   "type": "module",
   "scripts": {
     "dev": "nodemon src/server.js",
-    "start": "node src/server.js"
+    "start": "node src/server.js",
+    "hacer-admin": "node src/scripts/hacerAdmin.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

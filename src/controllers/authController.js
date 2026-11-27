@@ -10,3 +10,8 @@ export async function login(req, res) {
   const sesion = await authService.iniciarSesion(req.body)
   res.json(sesion)
 }
+
+// auth ya verificó el token y dejó al usuario en req.user
+export function me(req, res) {
+  res.json({ user: req.user })
+}
