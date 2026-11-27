@@ -1,8 +1,5 @@
 import { TIPOS_PERFIL } from '../utils/esrb.js'
-
-function esUrlWeb(texto) {
-  return URL.canParse(texto) && ['http:', 'https:'].includes(new URL(texto).protocol)
-}
+import { esUrlWeb } from '../utils/esUrlWeb.js'
 
 // Sirve para crear (POST) y para reemplazar (PUT)
 export function validarPerfil(req, res, next) {

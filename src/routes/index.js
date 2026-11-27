@@ -1,5 +1,6 @@
 import { Router } from 'express'
 import authRoutes from './authRoutes.js'
+import gameRoutes from './gameRoutes.js'
 import profileRoutes from './profileRoutes.js'
 
 // Reúne las rutas de cada recurso; app.js las monta bajo /api
@@ -7,5 +8,6 @@ const router = Router()
 
 router.use('/auth', authRoutes)
 router.use('/profiles', profileRoutes)
+router.use('/games', gameRoutes)
 
 export default router

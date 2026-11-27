@@ -9,3 +9,8 @@ export const LIMITE_POR_TIPO = {
 }
 
 export const TIPOS_PERFIL = Object.keys(LIMITE_POR_TIPO)
+
+export function clasificacionesPermitidas(tipo) {
+  const permitidas = ESRB.slice(0, ESRB.indexOf(LIMITE_POR_TIPO[tipo]) + 1)
+  return tipo === 'adulto' ? [...permitidas, null] : permitidas
+}
