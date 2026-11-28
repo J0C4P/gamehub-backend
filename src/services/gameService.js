@@ -1,4 +1,5 @@
 import Game from '../models/Game.js'
+import Library from '../models/Library.js'
 import { clasificacionesPermitidas } from '../utils/esrb.js'
 import { httpError } from '../utils/httpError.js'
 
@@ -52,6 +53,7 @@ export function actualizar(game, datos) {
   return game.save()
 }
 
-export function eliminar(game) {
+export async function eliminar(game) {
+  await Library.deleteMany({ game: game._id })
   return game.deleteOne()
 }

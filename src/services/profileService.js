@@ -1,3 +1,4 @@
+import Library from '../models/Library.js'
 import Profile from '../models/Profile.js'
 import { httpError } from '../utils/httpError.js'
 
@@ -21,7 +22,7 @@ export function actualizar(profile, datos) {
   return profile.save()
 }
 
-// Cuando exista Library, aquí también se borrarán sus entradas
-export function eliminar(profile) {
+export async function eliminar(profile) {
+  await Library.deleteMany({ profile: profile._id })
   return profile.deleteOne()
 }
