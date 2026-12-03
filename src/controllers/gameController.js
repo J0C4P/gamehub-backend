@@ -12,6 +12,10 @@ export async function listarParaPerfil(req, res) {
   res.json(await gameService.listarParaPerfil(req.profile, req.filtros))
 }
 
+export async function listarDesarrolladores(req, res) {
+  res.json(await gameService.listarDesarrolladores(req.profile))
+}
+
 export function obtenerParaPerfil(req, res) {
   gameService.comprobarEdad(req.profile, req.game)
   res.json(req.game)

@@ -6,6 +6,10 @@ Trabajo práctico final fullstack MERN.
 
 Frontend: https://github.com/J0C4P/TpFinal
 
+Aplicación publicada: https://harmonious-bavarois-3f0a56.netlify.app/
+
+API publicada: https://gamehub-backend-nmn1.onrender.com/api/health (en el plan gratuito, la primera petición puede tardar cerca de un minuto).
+
 ## Tecnologías
 
 - Node.js y Express 5
@@ -98,7 +102,9 @@ Se usa la clasificación ESRB. El límite depende del tipo de perfil y se aplica
 - **Game:** `titulo`, `genero`, `plataforma`, `desarrollador`, `anioSalida`, `puntuacion`, `imagen`, `descripcion`, `multiplayer`, `servidoresActivos`, `esrb` y `externalId` (id en RAWG).
 - **Library:** `profile`, `game` y `estado` (`quiero`, `jugando` o `completado`). Un juego no se repite dentro de un perfil.
 
-Al borrar un perfil o un juego también se borran sus entradas de biblioteca. Si cambia el tipo de un perfil, los juegos que dejan de estar permitidos se ocultan sin borrarse.
+- **Review:** `profile`, `game`, `puntuacion` (1 a 5), `comentario` (hasta 500 caracteres) y `horasJugadas` (`menos-1`, `1-5`, `5-15`, `15-30`, `30-50`, `50-100`, `mas-100` o `null`). Una por perfil y juego.
+
+Al borrar un perfil o un juego también se borran sus reseñas y sus entradas de biblioteca. Si cambia el tipo de un perfil, los juegos que dejan de estar permitidos se ocultan sin borrarse.
 
 ## Endpoints
 
@@ -131,8 +137,19 @@ Todos empiezan con `/api`. Los protegidos requieren el encabezado `Authorization
 - `PATCH /profiles/:profileId/library/:gameId`: cambia el estado. Body: `estado`.
 - `DELETE /profiles/:profileId/library/:gameId`: quita un juego.
 
+### Reseñas
+
+- `GET /profiles/:profileId/developers`: desarrolladores de los juegos aptos, para el filtro `desarrollador` del catálogo.
+- `GET /profiles/:profileId/games/:gameId/reviews`: cantidad, promedio, reseña propia y las demás.
+- `POST /profiles/:profileId/games/:gameId/review`: crea la reseña. Body: `puntuacion` y, opcionales, `comentario` y `horasJugadas`.
+- `PUT /profiles/:profileId/games/:gameId/review`: reemplaza la reseña propia.
+- `DELETE /profiles/:profileId/games/:gameId/review`: borra la reseña propia.
+
+Los perfiles infantiles puntúan, pero no escriben ni reciben comentarios.
+
 ### Solo administradores
 
+- `DELETE /reviews/:reviewId`: borra cualquier reseña.
 - `GET /games`: todo el catálogo. Admite filtros.
 - `POST /games`: crea un juego. Obligatorios: `titulo`, `genero` y `plataforma`.
 - `GET /games/:gameId`: un juego.

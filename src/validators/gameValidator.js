@@ -89,7 +89,7 @@ function aLista(valor) {
 }
 
 export function validarFiltros(req, res, next) {
-  const { q, genero, plataforma, anioMin, anioMax, puntuacionMin, multiplayer } = req.query
+  const { q, genero, plataforma, desarrollador, anioMin, anioMax, puntuacionMin, multiplayer } = req.query
   const { sort = 'titulo', order = 'asc' } = req.query
   const filtros = { sort, order }
   const errors = {}
@@ -97,6 +97,11 @@ export function validarFiltros(req, res, next) {
   if (q !== undefined) {
     if (!esTexto(q, 100)) errors.q = 'La búsqueda debe ser un texto de hasta 100 caracteres'
     else if (q.trim()) filtros.q = q.trim()
+  }
+
+  if (desarrollador !== undefined) {
+    if (!esTexto(desarrollador, 100)) errors.desarrollador = 'El desarrollador admite hasta 100 caracteres'
+    else if (desarrollador.trim()) filtros.desarrollador = desarrollador.trim()
   }
 
   if (genero !== undefined) filtros.generos = aLista(genero)

@@ -1,5 +1,6 @@
 import Library from '../models/Library.js'
 import Profile from '../models/Profile.js'
+import Review from '../models/Review.js'
 import { httpError } from '../utils/httpError.js'
 
 export const MAX_PERFILES = 5
@@ -24,5 +25,6 @@ export function actualizar(profile, datos) {
 
 export async function eliminar(profile) {
   await Library.deleteMany({ profile: profile._id })
+  await Review.deleteMany({ profile: profile._id })
   return profile.deleteOne()
 }
