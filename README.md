@@ -82,8 +82,8 @@ El registro siempre crea usuarios comunes. Para tener un administrador:
 
 ## Roles y permisos
 
-- **user:** administra sus propios perfiles, ve el catálogo de cada perfil y gestiona su biblioteca.
-- **admin:** además crea, edita, borra e importa juegos.
+- **user:** administra sus propios perfiles, ve el catálogo de cada perfil, gestiona su biblioteca y escribe reseñas.
+- **admin:** además crea, edita, borra e importa juegos, y puede borrar cualquier reseña.
 
 Nadie accede a perfiles ajenos, ni siquiera un administrador.
 
