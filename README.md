@@ -120,7 +120,7 @@ Todos empiezan con `/api`. Los protegidos requieren el encabezado `Authorization
 
 - `GET /auth/me`: usuario del token.
 - `GET /profiles`: perfiles propios.
-- `POST /profiles`: crea un perfil (máximo 5). Body: `nombre`, `tipo`, `avatar` (opcional).
+- `POST /profiles`: crea un perfil (máximo 5). Body: `nombre`, `tipo`, `avatar` (opcional: imagen JPG, PNG o WEBP como data URL en base64, de hasta 90.000 caracteres; también se admite una dirección http o https).
 - `GET /profiles/:profileId`: un perfil.
 - `PUT /profiles/:profileId`: reemplaza un perfil. Mismo body que al crear.
 - `DELETE /profiles/:profileId`: borra un perfil.

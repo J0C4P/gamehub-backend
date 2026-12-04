@@ -1,5 +1,5 @@
 import { TIPOS_PERFIL } from '../utils/esrb.js'
-import { esUrlWeb } from '../utils/esUrlWeb.js'
+import { esAvatarValido } from '../utils/esAvatarValido.js'
 
 // Sirve para crear (POST) y para reemplazar (PUT)
 export function validarPerfil(req, res, next) {
@@ -14,8 +14,8 @@ export function validarPerfil(req, res, next) {
     errors.tipo = `El tipo debe ser: ${TIPOS_PERFIL.join(', ')}`
   }
 
-  if (typeof avatar !== 'string' || (avatar !== '' && !esUrlWeb(avatar))) {
-    errors.avatar = 'El avatar debe ser una dirección http o https'
+  if (typeof avatar !== 'string' || (avatar !== '' && !esAvatarValido(avatar))) {
+    errors.avatar = 'El avatar debe ser una imagen JPG, PNG o WEBP liviana'
   }
 
   if (Object.keys(errors).length > 0) {
